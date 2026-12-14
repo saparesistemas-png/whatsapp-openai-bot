@@ -34,3 +34,26 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Automação: recusar ligações e avisar por mensagem
+
+O webhook em `app/api/webhook/route.ts` recusa automaticamente ligações
+recebidas no número da API do WhatsApp Business e envia uma mensagem de
+texto para quem ligou ("este número só aceita mensagens").
+
+### Variáveis de ambiente (na Vercel)
+
+- `VERIFY_TOKEN` — texto secreto inventado por você; o mesmo colado no painel da Meta.
+- `WHATSAPP_TOKEN` — token de acesso permanente do app da Meta. Nunca commitar.
+- `PHONE_NUMBER_ID` — identificação do número (opcional; se faltar, usa a do webhook).
+- `META_APP_SECRET` — segredo do app (recomendado; valida a assinatura do webhook).
+- `CALL_REJECT_MESSAGE` — texto enviado a quem ligou (opcional).
+
+### Ligação no painel da Meta
+
+1. Publicar este projeto na Vercel e pegar a URL pública.
+2. No app da Meta (developers.facebook.com), em WhatsApp → Configuração,
+   apontar o webhook para `https://SEU-DOMINIO/api/webhook` com o `VERIFY_TOKEN`.
+3. Assinar o campo de webhook **`calls`** (e `messages`, se quiser).
+4. Habilitar o recurso de chamadas (Calling) no número da API.
+5. Testar ligando para o número: a ligação deve ser recusada e a mensagem chegar.
